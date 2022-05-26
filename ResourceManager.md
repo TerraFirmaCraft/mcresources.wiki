@@ -11,7 +11,7 @@ rm.flush()  # call flush to finish any tag or lang files, see note below
 
 <strong>Important:</strong> When generating files such as tags or lang, the `ResourceManager` does not create the files every time `.tag()` or `.lang()` is invoked. Rather, it collects all values from all invocations, until a call to `.flush()` is made, which then writes all tag and lang files together.
 
-#### Constructor
+<h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L33">Constructor</a></h4>
 
 Creates a new Resource Manager. This is the supplier for all resource creation calls.
 
@@ -21,6 +21,8 @@ ResourceManager(domain: str, resource_dir: Sequence[str], indent: int, default_l
 
 - `domain`: str: the domain / mod id for current resources.
 - `indent`: int: the indentation level for all generated json files
+
+## Methods
 
 <h4 id="flush"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L58"><code>flush</code></a></h4>
 

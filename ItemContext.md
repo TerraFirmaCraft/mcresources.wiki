@@ -1,10 +1,12 @@
 Contextual information about an item, used to simplify similar json calls
 
-#### Constructor
+<h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/item_context.py#L16">Constructor</a></h4>
 
 ```python
 ItemContext(res: ResourceLocation)
 ```
+
+## Methods
 
 <h4 id="with_item_model"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/item_context.py#L20"><code>with_item_model</code></a></h4>
 

@@ -1,10 +1,12 @@
 Contextual information about a recipe, used to simplify similar json calls
 
-#### Constructor
+<h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/recipe_context.py#L14">Constructor</a></h4>
 
 ```python
 RecipeContext(res: ResourceLocation)
 ```
+
+## Methods
 
 <h4 id="with_advancement"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/recipe_context.py#L18"><code>with_advancement</code></a></h4>
 

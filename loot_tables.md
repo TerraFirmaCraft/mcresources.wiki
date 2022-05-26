@@ -4,7 +4,6 @@ Usage:
 ```python
 from mcresources import loot_tables
 ```
-<hr />
 
 ## Methods
 
