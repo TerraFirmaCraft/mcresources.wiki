@@ -10,7 +10,7 @@ ItemContext(res: ResourceLocation)
 
 <h4 id="with_item_model"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/item_context.py#L20"><code>with_item_model</code></a></h4>
 
-Shortcut for [`ResourceManager#item_model`](./user-content-resource_manager.md#item_model)
+Shortcut for [`ResourceManager#item_model`](./resource_manager#user-content-item_model)
 
 ```
 with_item_model(textures: Json, parent: str, no_textures: bool) -> ItemContext
@@ -18,7 +18,7 @@ with_item_model(textures: Json, parent: str, no_textures: bool) -> ItemContext
 
 <h4 id="with_tag"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/item_context.py#L27"><code>with_tag</code></a></h4>
 
-Shortcut for [`ResourceManager#item_tag`](./user-content-resource_manager.md#item_tag)
+Shortcut for [`ResourceManager#item_tag`](./resource_manager#user-content-item_tag)
 
 ```
 with_tag(tag_name_parts: Sequence[str], replace: bool) -> ItemContext
