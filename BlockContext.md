@@ -1,6 +1,6 @@
 Contextual information about a block, used to simplify similar json calls
 
-<h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L16">Constructor</a></h4>
+<h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L16">Constructor</a></h2>
 
 ```python
 BlockContext(res: ResourceLocation)
