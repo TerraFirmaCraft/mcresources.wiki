@@ -1,6 +1,6 @@
 Contextual information about a recipe, used to simplify similar json calls
 
-<h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/recipe_context.py#L14">Constructor</a></h2>
+<h2 id="__init__"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/recipe_context.py#L14">Constructor</a></h2>
 
 ```python
 RecipeContext(self, rm: Any, res: ResourceLocation)
@@ -16,5 +16,5 @@ Shortcut to [`ResourceManager#advancement`](./ResourceManager#user-content-advan
 with_advancement(self, unlock_item: Json, parent: str = 'minecraft:recipes/root') -> RecipeContext
 ```
 
-- `unlock_item`: Json: The item required to unlock the recipe. Uses the `minecraft:inventory_changed` trigger
-- `parent`: str: the parent advancement
+- `unlock_item: Json` The item required to unlock the recipe. Uses the `minecraft:inventory_changed` trigger
+- `parent: str` the parent advancement

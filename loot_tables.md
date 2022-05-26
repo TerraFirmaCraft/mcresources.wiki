@@ -85,7 +85,7 @@ set_count(min_inclusive: int = 1, max_inclusive: int = -1) -> JsonObject
 fortune_bonus(multiplier: int = 1) -> JsonObject
 ```
 
-- `multiplier`: int: the bonusMultiplier
+- `multiplier: int` the bonusMultiplier
 
 <h4 id="explosion_decay"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/loot_tables.py#L128"><code>explosion_decay</code></a></h4>
 

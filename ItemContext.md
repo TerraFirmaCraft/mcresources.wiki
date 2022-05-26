@@ -1,6 +1,6 @@
 Contextual information about an item, used to simplify similar json calls
 
-<h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/item_context.py#L16">Constructor</a></h2>
+<h2 id="__init__"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/item_context.py#L16">Constructor</a></h2>
 
 ```python
 ItemContext(self, rm: Any, res: ResourceLocation)
@@ -16,9 +16,9 @@ Shortcut for [`ResourceManager#item_model`](./ResourceManager#user-content-item_
 with_item_model(self, *textures: Json, parent: str = 'item/generated', no_textures: bool = False) -> ItemContext
 ```
 
-- `textures`: Json: the textures for the model. Defaults to 'domain:item/name/parts'
-- `parent`: str: the parent model.
-- `no_textures`: bool: if the textures element should be ignored
+- `textures: Json` the textures for the model. Defaults to 'domain:item/name/parts'
+- `parent: str` the parent model.
+- `no_textures: bool` if the textures element should be ignored
 
 <h4 id="with_tag"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/item_context.py#L30"><code>with_tag</code></a></h4>
 
@@ -28,8 +28,8 @@ Shortcut for [`ResourceManager#item_tag`](./ResourceManager#user-content-item_ta
 with_tag(self, tag_name_parts: Sequence[str] = None, replace: bool = None) -> ItemContext
 ```
 
-- `tag_name_parts`: Sequence[str]: The resource location for the tag
-- `replace`: bool: If the tag should replace previous values
+- `tag_name_parts: Sequence[str]` The resource location for the tag
+- `replace: bool` If the tag should replace previous values
 
 <h4 id="with_lang"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/item_context.py#L42"><code>with_lang</code></a></h4>
 

@@ -9,7 +9,7 @@ Removes empty directories
 clean_generated_resources(path: str = 'src/main/resources')
 ```
 
-- `path`: str: the initial path to search through
+- `path: str` the initial path to search through
 
 <h4 id="del_none"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L46"><code>del_none</code></a></h4>
 
@@ -20,16 +20,17 @@ del_none(data_in: Json) -> Json
 <h4 id="write"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L58"><code>write</code></a></h4>
 
 Writes json to a file.
-:return: 0 if the file was new, 1 if the file was modified, 2 if the file was not modified, 3 if an error occurred
 
 ```python
 write(path_parts: Sequence[str], data: Json, indent: int = 2, on_error: Callable[[str, Exception], Any] = None) -> Any
 ```
 
-- `path_parts`: Sequence[str]: The path elements of the file
-- `data`: Json: The data to write
-- `indent`: int: The indent level for the json output
-- `on_error`: Callable[[str, Exception], Any]: A consumer of a file name and error if one occurs
+- `path_parts: Sequence[str]` The path elements of the file
+- `data: Json` The data to write
+- `indent: int` The indent level for the json output
+- `on_error: Callable[[str, Exception], Any]` A consumer of a file name and error if one occurs
+
+*Returns:* `Any` 0 if the file was new, 1 if the file was modified, 2 if the file was not modified, 3 if an error occurred
 
 <h4 id="resource_location"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L85"><code>resource_location</code></a></h4>
 
@@ -60,19 +61,19 @@ str_list(data_in: Sequence[str]) -> List[str]
 <h4 id="domain_path_parts"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L132"><code>domain_path_parts</code></a></h4>
 
 ```python
-domain_path_parts(name_parts: Sequence[str], default_domain: str) -> Tuple[str]
+domain_path_parts(name_parts: Sequence[str], default_domain: str) -> Tuple[str, List[str]]
 ```
 
 <h4 id="flatten_list"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L141"><code>flatten_list</code></a></h4>
 
 ```python
-flatten_list(container: Sequence[Any]) -> Sequence[Any]
+flatten_list(container: Sequence[T]) -> Sequence[T]
 ```
 
 <h4 id="dict_get"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L153"><code>dict_get</code></a></h4>
 
 ```python
-dict_get(data_in: Dict[Any, Any], key: Any, default: Any = None, map_function: Callable[[Any], Any] | None = None) -> Any | Any | Any
+dict_get(data_in: Dict[K, V], key: K, default: DefaultValue = None, map_function: Callable[[V], MapValue] | None = None) -> V | DefaultValue | MapValue
 ```
 
 <h4 id="is_sequence"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L166"><code>is_sequence</code></a></h4>
@@ -84,13 +85,13 @@ is_sequence(data_in: Any) -> bool
 <h4 id="unordered_pair"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L170"><code>unordered_pair</code></a></h4>
 
 ```python
-unordered_pair(data_in: Sequence[Any], first_type: type, second_type: type) -> Tuple[Any]
+unordered_pair(data_in: Sequence[Any], first_type: type, second_type: type) -> Tuple[Any, Any]
 ```
 
 <h4 id="maybe_unordered_pair"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L175"><code>maybe_unordered_pair</code></a></h4>
 
 ```python
-maybe_unordered_pair(data_in: Any, first_type: type, second_type: type) -> Tuple[Any] | None
+maybe_unordered_pair(data_in: Any, first_type: type, second_type: type) -> Tuple[Any, Any] | None
 ```
 
 <h4 id="recipe_condition"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L187"><code>recipe_condition</code></a></h4>
@@ -140,7 +141,7 @@ Also allows the following count specifiers
 Returns (item name, is tag, minimum count, maximum count)
 
 ```python
-parse_item_stack(data_in: str, allow_ranges: bool = True) -> Tuple[str]
+parse_item_stack(data_in: str, allow_ranges: bool = True) -> Tuple[str, bool, int | None, int | None]
 ```
 
 <h4 id="item_model_textures"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L292"><code>item_model_textures</code></a></h4>
@@ -223,13 +224,13 @@ configure(type_name: ResourceIdentifier, config: JsonObject | None = None) -> Js
 <h4 id="vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L522"><code>vertical_anchor</code></a></h4>
 
 ```python
-vertical_anchor(y: int, anchor: Any = 'absolute') -> Tuple[Any] | Dict[str, int] | int
+vertical_anchor(y: int, anchor: Any = 'absolute') -> Tuple[Any, int] | Dict[str, int] | int
 ```
 
 <h4 id="as_vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L526"><code>as_vertical_anchor</code></a></h4>
 
 ```python
-as_vertical_anchor(va: Tuple[Any] | Dict[str, int] | int) -> Tuple[Any] | Dict[str, int] | int
+as_vertical_anchor(va: Tuple[Any, int] | Dict[str, int] | int) -> Tuple[Any, int] | Dict[str, int] | int
 ```
 
 <h4 id="block_state"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L540"><code>block_state</code></a></h4>

@@ -1,6 +1,6 @@
 Contextual information about a block, used to simplify similar json calls
 
-<h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L16">Constructor</a></h2>
+<h2 id="__init__"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L16">Constructor</a></h2>
 
 ```python
 BlockContext(self, rm: Any, res: ResourceLocation)
@@ -16,9 +16,9 @@ Shortcut for [`ResourceManager#blockstate`](./ResourceManager#user-content-block
 with_blockstate(self, model: str = None, variants: JsonObject = None, use_default_model: bool = True) -> BlockContext
 ```
 
-- `model`: str: the model, used if there are no variants. Defaults to 'domain:block/name/parts'
-- `variants`: JsonObject: the variants, as they would be present in json
-- `use_default_model`: bool: if a model is missing for a variant, should this populate the variant using the assumed model
+- `model: str` the model, used if there are no variants. Defaults to 'domain:block/name/parts'
+- `variants: JsonObject` the variants, as they would be present in json
+- `use_default_model: bool` if a model is missing for a variant, should this populate the variant using the assumed model
 
 <h4 id="with_blockstate_multipart"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L30"><code>with_blockstate_multipart</code></a></h4>
 
@@ -28,7 +28,7 @@ Shortcut for [`ResourceManager#blockstate_multipart`](./ResourceManager#user-con
 with_blockstate_multipart(self, *parts: Json) -> BlockContext
 ```
 
-- `parts`: Json: The parts. Each element can be a 2-element sequence of a 'when' and 'apply' json, or a single 'apply' json.
+- `parts: Json` The parts. Each element can be a 2-element sequence of a 'when' and 'apply' json, or a single 'apply' json.
 
 <h4 id="with_block_model"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L38"><code>with_block_model</code></a></h4>
 
@@ -38,9 +38,9 @@ Shortcut for [`ResourceManager#block_model`](./ResourceManager#user-content-bloc
 with_block_model(self, textures: Dict[str, str] | str = None, parent: str | None = 'block/cube_all', elements: Json = None) -> BlockContext
 ```
 
-- `textures`: Dict[str, str] | str: the textures for the model. Defaults to 'domain:block/name/parts'
-- `parent`: str | None: the parent model. If none, it is omitted
-- `elements`: Json: elements of the model. Can be a single element, which will get expanded to a list of one element
+- `textures: Dict[str, str] | str` the textures for the model. Defaults to 'domain:block/name/parts'
+- `parent: str | None` the parent model. If none, it is omitted
+- `elements: Json` elements of the model. Can be a single element, which will get expanded to a list of one element
 
 <h4 id="with_block_loot"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L49"><code>with_block_loot</code></a></h4>
 
@@ -50,7 +50,7 @@ Shortcut for [`ResourceManager#block_loot`](./ResourceManager#user-content-block
 with_block_loot(self, *loot_pools: Json) -> BlockContext
 ```
 
-- `loot_pools`: Json: Loot pools. Each argument is interpreted as a single pool. Loot pools may be a single string (which will be expanded to a single default `minecraft:item` entry), or a dictionary, which will be expanded into either a single loot pool, or single loot entry based on context, or a sequence of loot entries, which will be expanded into a `minecraft:alternatives` loot entry, and loot pool.
+- `loot_pools: Json` Loot pools. Each argument is interpreted as a single pool. Loot pools may be a single string (which will be expanded to a single default `minecraft:item` entry), or a dictionary, which will be expanded into either a single loot pool, or single loot entry based on context, or a sequence of loot entries, which will be expanded into a `minecraft:alternatives` loot entry, and loot pool.
 
 <h4 id="with_item_model"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L57"><code>with_item_model</code></a></h4>
 
@@ -68,8 +68,8 @@ Shortcut for [`ResourceManager#block_tag`](./ResourceManager#user-content-block_
 with_tag(self, tag_name_parts: Sequence[str] = None, replace: bool = None) -> BlockContext
 ```
 
-- `tag_name_parts`: Sequence[str]: The resource location for the tag
-- `replace`: bool: If the tag should replace previous values
+- `tag_name_parts: Sequence[str]` The resource location for the tag
+- `replace: bool` If the tag should replace previous values
 
 <h4 id="with_lang"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L76"><code>with_lang</code></a></h4>
 
