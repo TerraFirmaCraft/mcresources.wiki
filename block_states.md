@@ -22,7 +22,7 @@ stairs_variants(stairs: str, stairs_inner: str, stairs_outer: str) -> JsonObject
 <h4 id="fence_multipart"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L70"><code>fence_multipart</code></a></h4>
 
 ```python
-fence_multipart(fence_post: str) -> Json
+fence_multipart(fence_post: str, fence_side: str) -> Json
 ```
 
 <h4 id="fence_gate_variants"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L80"><code>fence_gate_variants</code></a></h4>

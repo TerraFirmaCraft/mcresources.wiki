@@ -3,7 +3,7 @@ Contextual information about a block, used to simplify similar json calls
 <h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L16">Constructor</a></h2>
 
 ```python
-BlockContext(res: ResourceLocation)
+BlockContext(self, rm: Any, res: ResourceLocation)
 ```
 
 ## Methods
@@ -13,7 +13,7 @@ BlockContext(res: ResourceLocation)
 Shortcut for [`ResourceManager#blockstate`](./ResourceManager#user-content-blockstate)
 
 ```python
-with_blockstate(model: str, variants: JsonObject, use_default_model: bool) -> BlockContext
+with_blockstate(self, model: str = None, variants: JsonObject = None, use_default_model: bool = True) -> BlockContext
 ```
 
 - `model`: str: the model, used if there are no variants. Defaults to 'domain:block/name/parts'
@@ -25,7 +25,7 @@ with_blockstate(model: str, variants: JsonObject, use_default_model: bool) -> Bl
 Shortcut for [`ResourceManager#blockstate_multipart`](./ResourceManager#user-content-blockstate_multipart)
 
 ```python
-with_blockstate_multipart(parts: Json) -> BlockContext
+with_blockstate_multipart(self, *parts: Json) -> BlockContext
 ```
 
 - `parts`: Json: The parts. Each element can be a 2-element sequence of a 'when' and 'apply' json, or a single 'apply' json.
@@ -35,7 +35,7 @@ with_blockstate_multipart(parts: Json) -> BlockContext
 Shortcut for [`ResourceManager#block_model`](./ResourceManager#user-content-block_model)
 
 ```python
-with_block_model(textures: Dict[str, str] | str, parent: str | None, elements: Json) -> BlockContext
+with_block_model(self, textures: Dict[str, str] | str = None, parent: str | None = 'block/cube_all', elements: Json = None) -> BlockContext
 ```
 
 - `textures`: Dict[str, str] | str: the textures for the model. Defaults to 'domain:block/name/parts'
@@ -47,7 +47,7 @@ with_block_model(textures: Dict[str, str] | str, parent: str | None, elements: J
 Shortcut for [`ResourceManager#block_loot`](./ResourceManager#user-content-block_loot)
 
 ```python
-with_block_loot(loot_pools: Json) -> BlockContext
+with_block_loot(self, *loot_pools: Json) -> BlockContext
 ```
 
 - `loot_pools`: Json: Loot pools. Each argument is interpreted as a single pool. Loot pools may be a single string (which will be expanded to a single default `minecraft:item` entry), or a dictionary, which will be expanded into either a single loot pool, or single loot entry based on context, or a sequence of loot entries, which will be expanded into a `minecraft:alternatives` loot entry, and loot pool.
@@ -57,7 +57,7 @@ with_block_loot(loot_pools: Json) -> BlockContext
 Shortcut for a block item model, which generates a model with a single parent reference to the block model of the same name.
 
 ```python
-with_item_model() -> BlockContext
+with_item_model(self) -> BlockContext
 ```
 
 <h4 id="with_tag"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L64"><code>with_tag</code></a></h4>
@@ -65,7 +65,7 @@ with_item_model() -> BlockContext
 Shortcut for [`ResourceManager#block_tag`](./ResourceManager#user-content-block_tag)
 
 ```python
-with_tag(tag_name_parts: Sequence[str], replace: bool) -> BlockContext
+with_tag(self, tag_name_parts: Sequence[str] = None, replace: bool = None) -> BlockContext
 ```
 
 - `tag_name_parts`: Sequence[str]: The resource location for the tag
@@ -76,7 +76,7 @@ with_tag(tag_name_parts: Sequence[str], replace: bool) -> BlockContext
 Shortcut for [`ResourceManager#lang`](./ResourceManager#user-content-lang) using the block name
 
 ```python
-with_lang(block_name: str, language: str | None) -> BlockContext
+with_lang(self, block_name: str, language: str | None = None) -> BlockContext
 ```
 
 <h4 id="make_slab"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L83"><code>make_slab</code></a></h4>
@@ -84,7 +84,7 @@ with_lang(block_name: str, language: str | None) -> BlockContext
 Generates all blockstates and models required for a standard slab block
 
 ```python
-make_slab(slab_suffix: str, bottom_texture: str | None, side_texture: str | None, top_texture: str | None) -> BlockContext
+make_slab(self, slab_suffix: str = '_slab', bottom_texture: str | None = None, side_texture: str | None = None, top_texture: str | None = None) -> BlockContext
 ```
 
 <h4 id="make_stairs"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L105"><code>make_stairs</code></a></h4>
@@ -92,7 +92,7 @@ make_slab(slab_suffix: str, bottom_texture: str | None, side_texture: str | None
 Generates all blockstates and models required for a standard stair block
 
 ```python
-make_stairs(stair_suffix: str, bottom_texture: str | None, side_texture: str | None, top_texture: str | None) -> BlockContext
+make_stairs(self, stair_suffix: str = '_stairs', bottom_texture: str | None = None, side_texture: str | None = None, top_texture: str | None = None) -> BlockContext
 ```
 
 <h4 id="make_fence"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L129"><code>make_fence</code></a></h4>
@@ -100,7 +100,7 @@ make_stairs(stair_suffix: str, bottom_texture: str | None, side_texture: str | N
 Generates all blockstates and models required for a standard (wooden) fence
 
 ```python
-make_fence(fence_suffix: str, texture: str | None) -> BlockContext
+make_fence(self, fence_suffix: str = '_fence', texture: str | None = None) -> BlockContext
 ```
 
 <h4 id="make_fence_gate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L149"><code>make_fence_gate</code></a></h4>
@@ -108,7 +108,7 @@ make_fence(fence_suffix: str, texture: str | None) -> BlockContext
 Generates all blockstates and models required for a standard (wooden) fence gate
 
 ```python
-make_fence_gate(gate_suffix: str, texture: str | None) -> BlockContext
+make_fence_gate(self, gate_suffix: str = '_fence_gate', texture: str | None = None) -> BlockContext
 ```
 
 <h4 id="make_wall"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L171"><code>make_wall</code></a></h4>
@@ -116,7 +116,7 @@ make_fence_gate(gate_suffix: str, texture: str | None) -> BlockContext
 Generates all blockstates and models required for a standard (stone) wall
 
 ```python
-make_wall(wall_suffix: str, texture: str | None) -> BlockContext
+make_wall(self, wall_suffix: str = '_wall', texture: str | None = None) -> BlockContext
 ```
 
 <h4 id="make_door"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L193"><code>make_door</code></a></h4>
@@ -124,7 +124,7 @@ make_wall(wall_suffix: str, texture: str | None) -> BlockContext
 Generates all blockstates and models required for a standard door
 
 ```python
-make_door(door_suffix: str, top_texture: str | None, bottom_texture: str | None) -> BlockContext
+make_door(self, door_suffix: str = '_door', top_texture: str | None = None, bottom_texture: str | None = None) -> BlockContext
 ```
 
 <h4 id="make_trapdoor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L217"><code>make_trapdoor</code></a></h4>
@@ -132,7 +132,7 @@ make_door(door_suffix: str, top_texture: str | None, bottom_texture: str | None)
 Generates all blockstates and models required for a standard trapdoor
 
 ```python
-make_trapdoor(trapdoor_suffix: str, texture: str | None) -> BlockContext
+make_trapdoor(self, trapdoor_suffix: str = '_trapdoor', texture: str | None = None) -> BlockContext
 ```
 
 <h4 id="make_button"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L237"><code>make_button</code></a></h4>
@@ -140,7 +140,7 @@ make_trapdoor(trapdoor_suffix: str, texture: str | None) -> BlockContext
 Generates all blockstates and models required for a standard button
 
 ```python
-make_button(button_suffix: str, texture: str | None) -> BlockContext
+make_button(self, button_suffix: str = '_button', texture: str | None = None) -> BlockContext
 ```
 
 <h4 id="make_pressure_plate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L256"><code>make_pressure_plate</code></a></h4>
@@ -148,5 +148,5 @@ make_button(button_suffix: str, texture: str | None) -> BlockContext
 Generates all blockstates and models required for a standard pressure plate
 
 ```python
-make_pressure_plate(pressure_plate_suffix: str, texture: str | None) -> BlockContext
+make_pressure_plate(self, pressure_plate_suffix: str = '_pressure_plate', texture: str | None = None) -> BlockContext
 ```

@@ -10,19 +10,19 @@ from mcresources import loot_tables
 <h4 id="pool"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/loot_tables.py#L21"><code>pool</code></a></h4>
 
 ```python
-pool(entries: Json, conditions: Json, functions: Json, rolls: int, bonus_rolls: int | None) -> JsonObject
+pool(*entries: Json, conditions: Json = None, functions: Json = None, rolls: int = 1, bonus_rolls: int | None = None) -> JsonObject
 ```
 
 <h4 id="alternatives"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/loot_tables.py#L30"><code>alternatives</code></a></h4>
 
 ```python
-alternatives(entries: Json, conditions: Json, functions: Json) -> JsonObject
+alternatives(*entries: Json, conditions: Json = None, functions: Json = None) -> JsonObject
 ```
 
 <h4 id="or_condition"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/loot_tables.py#L41"><code>or_condition</code></a></h4>
 
 ```python
-or_condition(terms: Json) -> JsonObject
+or_condition(*terms: Json) -> JsonObject
 ```
 
 <h4 id="not_condition"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/loot_tables.py#L47"><code>not_condition</code></a></h4>
@@ -74,7 +74,7 @@ survives_explosion() -> JsonObject
 `minecraft:set_count` function
 
 ```python
-set_count(min_inclusive: int, max_inclusive: int) -> JsonObject
+set_count(min_inclusive: int = 1, max_inclusive: int = -1) -> JsonObject
 ```
 
 <h4 id="fortune_bonus"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/loot_tables.py#L115"><code>fortune_bonus</code></a></h4>
@@ -82,7 +82,7 @@ set_count(min_inclusive: int, max_inclusive: int) -> JsonObject
 `minecraft:apply_bonus` function with the fortune enchantment, with a uniform bonus count
 
 ```python
-fortune_bonus(multiplier: int) -> JsonObject
+fortune_bonus(multiplier: int = 1) -> JsonObject
 ```
 
 - `multiplier`: int: the bonusMultiplier

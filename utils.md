@@ -6,7 +6,7 @@ Recursively removes all files generated using by mcresources, as identified by t
 Removes empty directories
 
 ```python
-clean_generated_resources(path: str)
+clean_generated_resources(path: str = 'src/main/resources')
 ```
 
 - `path`: str: the initial path to search through
@@ -23,7 +23,7 @@ Writes json to a file.
 :return: 0 if the file was new, 1 if the file was modified, 2 if the file was not modified, 3 if an error occurred
 
 ```python
-write(path_parts: Sequence[str], data: Json, indent: int, on_error: Callable[[str, Exception], Any]) -> Any
+write(path_parts: Sequence[str], data: Json, indent: int = 2, on_error: Callable[[str, Exception], Any] = None) -> Any
 ```
 
 - `path_parts`: Sequence[str]: The path elements of the file
@@ -42,7 +42,7 @@ If a domain is present in the data, the first optional domain is ignored.
 If no domain is present, the `minecraft` domain is inferred.
 
 ```python
-resource_location(elements: ResourceIdentifier) -> ResourceLocation
+resource_location(*elements: ResourceIdentifier) -> ResourceLocation
 ```
 
 <h4 id="str_path"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L112"><code>str_path</code></a></h4>
@@ -72,7 +72,7 @@ flatten_list(container: Sequence[Any]) -> Sequence[Any]
 <h4 id="dict_get"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L153"><code>dict_get</code></a></h4>
 
 ```python
-dict_get(data_in: Dict[Any, Any], key: Any, default: Any, map_function: Callable[[Any], Any] | None) -> Any | Any | Any
+dict_get(data_in: Dict[Any, Any], key: Any, default: Any = None, map_function: Callable[[Any], Any] | None = None) -> Any | Any | Any
 ```
 
 <h4 id="is_sequence"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L166"><code>is_sequence</code></a></h4>
@@ -96,7 +96,7 @@ maybe_unordered_pair(data_in: Any, first_type: type, second_type: type) -> Tuple
 <h4 id="recipe_condition"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L187"><code>recipe_condition</code></a></h4>
 
 ```python
-recipe_condition(data_in: Json, strict: bool) -> List[JsonObject] | None
+recipe_condition(data_in: Json, strict: bool = False) -> List[JsonObject] | None
 ```
 
 <h4 id="ingredient"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L200"><code>ingredient</code></a></h4>
@@ -126,7 +126,7 @@ item_stack_list(data_in: Json) -> List[JsonObject]
 <h4 id="item_stack_dict"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L248"><code>item_stack_dict</code></a></h4>
 
 ```python
-item_stack_dict(data_in: Json, default_char: str) -> Dict[str, JsonObject]
+item_stack_dict(data_in: Json, default_char: str = '#') -> Dict[str, JsonObject]
 ```
 
 <h4 id="parse_item_stack"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L257"><code>parse_item_stack</code></a></h4>
@@ -140,7 +140,7 @@ Also allows the following count specifiers
 Returns (item name, is tag, minimum count, maximum count)
 
 ```python
-parse_item_stack(data_in: str, allow_ranges: bool) -> Tuple[str]
+parse_item_stack(data_in: str, allow_ranges: bool = True) -> Tuple[str]
 ```
 
 <h4 id="item_model_textures"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L292"><code>item_model_textures</code></a></h4>
@@ -158,7 +158,7 @@ blockstate_multipart_parts(data_in: Sequence[Json]) -> List[JsonObject]
 <h4 id="lang_parts"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L312"><code>lang_parts</code></a></h4>
 
 ```python
-lang_parts(data_in: Sequence[Json], entries: Dict[str, str]) -> Dict[str, str]
+lang_parts(data_in: Sequence[Json], entries: Dict[str, str] = None) -> Dict[str, str]
 ```
 
 <h4 id="loot_pool"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L335"><code>loot_pool</code></a></h4>
@@ -217,13 +217,13 @@ configured_placement(data: Json) -> JsonObject
 Creates a configured object with a type and config
 
 ```python
-configure(type_name: ResourceIdentifier, config: JsonObject | None) -> JsonObject
+configure(type_name: ResourceIdentifier, config: JsonObject | None = None) -> JsonObject
 ```
 
 <h4 id="vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L522"><code>vertical_anchor</code></a></h4>
 
 ```python
-vertical_anchor(y: int, anchor: Any) -> Tuple[Any] | Dict[str, int] | int
+vertical_anchor(y: int, anchor: Any = 'absolute') -> Tuple[Any] | Dict[str, int] | int
 ```
 
 <h4 id="as_vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L526"><code>as_vertical_anchor</code></a></h4>

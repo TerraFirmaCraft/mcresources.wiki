@@ -3,7 +3,7 @@ Contextual information about an item, used to simplify similar json calls
 <h2 id="constructor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/item_context.py#L16">Constructor</a></h2>
 
 ```python
-ItemContext(res: ResourceLocation)
+ItemContext(self, rm: Any, res: ResourceLocation)
 ```
 
 ## Methods
@@ -13,7 +13,7 @@ ItemContext(res: ResourceLocation)
 Shortcut for [`ResourceManager#item_model`](./ResourceManager#user-content-item_model)
 
 ```python
-with_item_model(textures: Json, parent: str, no_textures: bool) -> ItemContext
+with_item_model(self, *textures: Json, parent: str = 'item/generated', no_textures: bool = False) -> ItemContext
 ```
 
 - `textures`: Json: the textures for the model. Defaults to 'domain:item/name/parts'
@@ -25,7 +25,7 @@ with_item_model(textures: Json, parent: str, no_textures: bool) -> ItemContext
 Shortcut for [`ResourceManager#item_tag`](./ResourceManager#user-content-item_tag)
 
 ```python
-with_tag(tag_name_parts: Sequence[str], replace: bool) -> ItemContext
+with_tag(self, tag_name_parts: Sequence[str] = None, replace: bool = None) -> ItemContext
 ```
 
 - `tag_name_parts`: Sequence[str]: The resource location for the tag
@@ -36,5 +36,5 @@ with_tag(tag_name_parts: Sequence[str], replace: bool) -> ItemContext
 Shortcut for [`ResourceManager#lang`](./ResourceManager#user-content-lang) with the item name
 
 ```python
-with_lang(item_name: str, language: str | None) -> ItemContext
+with_lang(self, item_name: str, language: str | None = None) -> ItemContext
 ```

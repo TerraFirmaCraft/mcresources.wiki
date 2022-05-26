@@ -16,7 +16,7 @@ rm.flush()  # call flush to finish any tag or lang files, see note below
 Creates a new Resource Manager. This is the supplier for all resource creation calls.
 
 ```python
-ResourceManager(domain: str, resource_dir: Sequence[str], indent: int, default_language: str, on_error: Callable[[str, Exception], Any])
+ResourceManager(self, domain: str = 'minecraft', resource_dir: Sequence[str] = ('src', 'main', 'resources'), indent: int = 2, default_language: str = 'en_us', on_error: Callable[[str, Exception], Any] = None)
 ```
 
 - `domain`: str: the domain / mod id for current resources.
@@ -29,19 +29,19 @@ ResourceManager(domain: str, resource_dir: Sequence[str], indent: int, default_l
 Flushes all buffered tags and lang files
 
 ```python
-flush()
+flush(self)
 ```
 
 <h4 id="block"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L75"><code>block</code></a></h4>
 
 ```python
-block(name_parts: ResourceIdentifier) -> BlockContext
+block(self, name_parts: ResourceIdentifier) -> BlockContext
 ```
 
 <h4 id="item"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L78"><code>item</code></a></h4>
 
 ```python
-item(name_parts: ResourceIdentifier) -> ItemContext
+item(self, name_parts: ResourceIdentifier) -> ItemContext
 ```
 
 <h4 id="blockstate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L81"><code>blockstate</code></a></h4>
@@ -49,7 +49,7 @@ item(name_parts: ResourceIdentifier) -> ItemContext
 Creates a blockstate file
 
 ```python
-blockstate(name_parts: ResourceIdentifier, model: str, variants: Dict[str, Json], use_default_model: bool) -> BlockContext
+blockstate(self, name_parts: ResourceIdentifier, model: str = None, variants: Dict[str, Json] = None, use_default_model: bool = True) -> BlockContext
 ```
 
 - `name_parts`: ResourceIdentifier: the resource location, including path elements.
@@ -62,7 +62,7 @@ blockstate(name_parts: ResourceIdentifier, model: str, variants: Dict[str, Json]
 Creates a blockstate file, using the multipart model syntax
 
 ```python
-blockstate_multipart(name_parts: ResourceIdentifier, parts: Json) -> BlockContext
+blockstate_multipart(self, name_parts: ResourceIdentifier, *parts: Json) -> BlockContext
 ```
 
 - `name_parts`: ResourceIdentifier: the resource location, including path elements.
@@ -73,7 +73,7 @@ blockstate_multipart(name_parts: ResourceIdentifier, parts: Json) -> BlockContex
 Creates a block model file
 
 ```python
-block_model(name_parts: ResourceIdentifier, textures: Dict[str, str] | Sequence[str], parent: str | None, elements: Json, no_textures: bool) -> BlockContext
+block_model(self, name_parts: ResourceIdentifier, textures: Dict[str, str] | Sequence[str] = None, parent: str | None = 'block/cube_all', elements: Json = None, no_textures: bool = False) -> BlockContext
 ```
 
 - `name_parts`: ResourceIdentifier: the resource location, including path elements.
@@ -85,7 +85,7 @@ block_model(name_parts: ResourceIdentifier, textures: Dict[str, str] | Sequence[
 <h4 id="custom_block_model"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L141"><code>custom_block_model</code></a></h4>
 
 ```python
-custom_block_model(name_parts: ResourceIdentifier, loader: ResourceIdentifier, data: Dict[str, Any]) -> BlockContext
+custom_block_model(self, name_parts: ResourceIdentifier, loader: ResourceIdentifier, data: Dict[str, Any]) -> BlockContext
 ```
 
 <h4 id="item_model"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L149"><code>item_model</code></a></h4>
@@ -93,7 +93,7 @@ custom_block_model(name_parts: ResourceIdentifier, loader: ResourceIdentifier, d
 Creates an item model file
 
 ```python
-item_model(name_parts: ResourceIdentifier, textures: Json, parent: ResourceIdentifier, no_textures: bool) -> ItemContext
+item_model(self, name_parts: ResourceIdentifier, *textures: Json, parent: ResourceIdentifier = 'item/generated', no_textures: bool = False) -> ItemContext
 ```
 
 - `name_parts`: ResourceIdentifier: the resource location, including path elements.
@@ -104,7 +104,7 @@ item_model(name_parts: ResourceIdentifier, textures: Json, parent: ResourceIdent
 <h4 id="custom_item_model"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L170"><code>custom_item_model</code></a></h4>
 
 ```python
-custom_item_model(name_parts: ResourceIdentifier, loader: ResourceIdentifier, data: Dict[str, Any]) -> ItemContext
+custom_item_model(self, name_parts: ResourceIdentifier, loader: ResourceIdentifier, data: Dict[str, Any]) -> ItemContext
 ```
 
 <h4 id="crafting_shapeless"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L178"><code>crafting_shapeless</code></a></h4>
@@ -112,7 +112,7 @@ custom_item_model(name_parts: ResourceIdentifier, loader: ResourceIdentifier, da
 Creates a shapeless crafting recipe.
 
 ```python
-crafting_shapeless(name_parts: ResourceIdentifier, ingredients: Json, result: Json, group: str, conditions: Json) -> RecipeContext
+crafting_shapeless(self, name_parts: ResourceIdentifier, ingredients: Json, result: Json, group: str = None, conditions: Json = None) -> RecipeContext
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -126,7 +126,7 @@ crafting_shapeless(name_parts: ResourceIdentifier, ingredients: Json, result: Js
 Creates a shaped crafting recipe.
 
 ```python
-crafting_shaped(name_parts: ResourceIdentifier, pattern: Sequence[str], ingredients: Json, result: Json, group: str, conditions: Json) -> RecipeContext
+crafting_shaped(self, name_parts: ResourceIdentifier, pattern: Sequence[str], ingredients: Json, result: Json, group: str = None, conditions: Json = None) -> RecipeContext
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -141,7 +141,7 @@ crafting_shaped(name_parts: ResourceIdentifier, pattern: Sequence[str], ingredie
 Creates a non-crafting recipe file, used for custom mod recipes using vanilla's data pack system
 
 ```python
-recipe(name_parts: ResourceIdentifier, type_in: str, data_in: Dict[str, Any], group: str, conditions: Json) -> RecipeContext
+recipe(self, name_parts: ResourceIdentifier, type_in: str, data_in: Dict[str, Any], group: str = None, conditions: Json = None) -> RecipeContext
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -155,7 +155,7 @@ recipe(name_parts: ResourceIdentifier, type_in: str, data_in: Dict[str, Any], gr
 Creates a generic data file. Used for anything and everything under the sun.
 
 ```python
-data(name_parts: ResourceIdentifier, data_in: Dict[str, Any], root_domain: str)
+data(self, name_parts: ResourceIdentifier, data_in: Dict[str, Any], root_domain: str = 'data')
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -167,7 +167,7 @@ data(name_parts: ResourceIdentifier, data_in: Dict[str, Any], root_domain: str)
 Creates a generic advancement. Performs basic filling in of data types
 
 ```python
-advancement(name_parts: ResourceIdentifier, display: Json, parent: str, criteria: Dict[str, Dict[str, Json]], requirements: Sequence[Sequence[str]], rewards: Dict[str, Json])
+advancement(self, name_parts: ResourceIdentifier, display: Json = None, parent: str = None, criteria: Dict[str, Dict[str, Json]] = None, requirements: Sequence[Sequence[str]] = None, rewards: Dict[str, Json] = None)
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -182,7 +182,7 @@ advancement(name_parts: ResourceIdentifier, display: Json, parent: str, criteria
 Creates or appends to a tag entry
 
 ```python
-tag(name_parts: ResourceIdentifier, root_domain: str, values: ResourceIdentifier, replace: bool)
+tag(self, name_parts: ResourceIdentifier, root_domain: str, *values: ResourceIdentifier, replace: bool = None)
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -195,7 +195,7 @@ tag(name_parts: ResourceIdentifier, root_domain: str, values: ResourceIdentifier
 Creates or appends to an item tag
 
 ```python
-item_tag(name_parts: ResourceIdentifier, values: ResourceIdentifier, replace: bool)
+item_tag(self, name_parts: ResourceIdentifier, *values: ResourceIdentifier, replace: bool = None)
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -207,7 +207,7 @@ item_tag(name_parts: ResourceIdentifier, values: ResourceIdentifier, replace: bo
 Creates or appends to a block tag
 
 ```python
-block_tag(name_parts: ResourceIdentifier, values: ResourceIdentifier, replace: bool)
+block_tag(self, name_parts: ResourceIdentifier, *values: ResourceIdentifier, replace: bool = None)
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -219,7 +219,7 @@ block_tag(name_parts: ResourceIdentifier, values: ResourceIdentifier, replace: b
 Creates or appends to an entity tag
 
 ```python
-entity_tag(name_parts: ResourceIdentifier, values: ResourceIdentifier, replace: bool)
+entity_tag(self, name_parts: ResourceIdentifier, *values: ResourceIdentifier, replace: bool = None)
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -231,7 +231,7 @@ entity_tag(name_parts: ResourceIdentifier, values: ResourceIdentifier, replace: 
 Creates or appends to a fluid tag
 
 ```python
-fluid_tag(name_parts: ResourceIdentifier, values: ResourceIdentifier, replace: bool)
+fluid_tag(self, name_parts: ResourceIdentifier, *values: ResourceIdentifier, replace: bool = None)
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -243,7 +243,7 @@ fluid_tag(name_parts: ResourceIdentifier, values: ResourceIdentifier, replace: b
 Creates a loot table for a block
 
 ```python
-block_loot(name_parts: ResourceIdentifier, loot_pools: Json) -> BlockContext
+block_loot(self, name_parts: ResourceIdentifier, *loot_pools: Json) -> BlockContext
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -255,7 +255,7 @@ Creates a loot table for an entity.
 Parameters are the same as [`ResourceManager#block_loot`](./ResourceManager#user-content-block_loot).
 
 ```python
-entity_loot(name_parts: ResourceIdentifier, loot_pools: Json)
+entity_loot(self, name_parts: ResourceIdentifier, *loot_pools: Json)
 ```
 
 <h4 id="loot"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L340"><code>loot</code></a></h4>
@@ -263,7 +263,7 @@ entity_loot(name_parts: ResourceIdentifier, loot_pools: Json)
 Creates a generic loot table.
 
 ```python
-loot(name_parts: ResourceIdentifier, loot_pools: Json, path: str, loot_type: str) -> ResourceLocation
+loot(self, name_parts: ResourceIdentifier, *loot_pools: Json, path: str, loot_type: str) -> ResourceLocation
 ```
 
 - `name_parts`: ResourceIdentifier: The resource location, including path elements.
@@ -276,7 +276,7 @@ loot(name_parts: ResourceIdentifier, loot_pools: Json, path: str, loot_type: str
 
 
 ```python
-lang(args: str | Sequence[str] | Dict[str, str], language: str)
+lang(self, *args: str | Sequence[str] | Dict[str, str], language: str = None)
 ```
 
 - `args`: str | Sequence[str] | Dict[str, str]: The lang entries. Can be paired key, value strings, or a dictionary of key -> value maps
@@ -285,13 +285,13 @@ lang(args: str | Sequence[str] | Dict[str, str], language: str)
 <h4 id="dimension"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L370"><code>dimension</code></a></h4>
 
 ```python
-dimension(name_parts: ResourceIdentifier, dimension_type: ResourceIdentifier, generator: Json)
+dimension(self, name_parts: ResourceIdentifier, dimension_type: ResourceIdentifier, generator: Json)
 ```
 
 <h4 id="dimension_type"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L377"><code>dimension_type</code></a></h4>
 
 ```python
-dimension_type(name_parts: ResourceIdentifier, fixed_time: int, has_skylight: bool, has_ceiling: bool, ultrawarm: bool, natural: bool, coordinate_scale: float, piglin_safe: bool, bed_works: bool, respawn_anchor_works: bool, has_raids: bool, min_y: int, height: int, logical_height: int, infiniburn: ResourceIdentifier, effects: ResourceIdentifier, ambient_light: float)
+dimension_type(self, name_parts: ResourceIdentifier, fixed_time: int, has_skylight: bool, has_ceiling: bool, ultrawarm: bool, natural: bool, coordinate_scale: float, piglin_safe: bool, bed_works: bool, respawn_anchor_works: bool, has_raids: bool, min_y: int, height: int, logical_height: int, infiniburn: ResourceIdentifier, effects: ResourceIdentifier, ambient_light: float)
 ```
 
 <h4 id="biome"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L398"><code>biome</code></a></h4>
@@ -299,61 +299,61 @@ dimension_type(name_parts: ResourceIdentifier, fixed_time: int, has_skylight: bo
 Creates a biome, with all possible optional parameters filled in to the minimum required state. Parameters are exactly as they appear in the final biome.
 
 ```python
-biome(name_parts: ResourceIdentifier, precipitation: str, category: str, temperature: float, temperature_modifier: str, downfall: float, effects: Json, air_carvers: Sequence[str] | None, water_carvers: Sequence[str] | None, features: Sequence[Sequence[str]], structures: Sequence[str], spawners: Json, player_spawn_friendly: bool, creature_spawn_probability: float, parent: str | None, spawn_costs: Json)
+biome(self, name_parts: ResourceIdentifier, precipitation: str = 'none', category: str = 'none', temperature: float = 0, temperature_modifier: str = 'none', downfall: float = 0.5, effects: Json = None, air_carvers: Sequence[str] | None = None, water_carvers: Sequence[str] | None = None, features: Sequence[Sequence[str]] = None, structures: Sequence[str] = None, spawners: Json = None, player_spawn_friendly: bool = True, creature_spawn_probability: float = 0.5, parent: str | None = None, spawn_costs: Json = None)
 ```
 
 <h4 id="configured_carver"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L435"><code>configured_carver</code></a></h4>
 
 ```python
-configured_carver(name_parts: ResourceIdentifier, feature: ResourceIdentifier, config: Json)
+configured_carver(self, name_parts: ResourceIdentifier, feature: ResourceIdentifier, config: Json = None)
 ```
 
 <h4 id="configured_feature"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L438"><code>configured_feature</code></a></h4>
 
 ```python
-configured_feature(name_parts: ResourceIdentifier, feature: ResourceIdentifier, config: Json)
+configured_feature(self, name_parts: ResourceIdentifier, feature: ResourceIdentifier, config: Json = None)
 ```
 
 <h4 id="configured_structure_feature"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L441"><code>configured_structure_feature</code></a></h4>
 
 ```python
-configured_structure_feature(name_parts: ResourceIdentifier, feature: ResourceIdentifier, config: Json)
+configured_structure_feature(self, name_parts: ResourceIdentifier, feature: ResourceIdentifier, config: Json = None)
 ```
 
 <h4 id="configured"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L444"><code>configured</code></a></h4>
 
 ```python
-configured(name_parts: ResourceIdentifier, feature: ResourceIdentifier, config: Json, root: str)
+configured(self, name_parts: ResourceIdentifier, feature: ResourceIdentifier, config: Json = None, root: str = '')
 ```
 
 <h4 id="placed_feature"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L448"><code>placed_feature</code></a></h4>
 
 ```python
-placed_feature(name_parts: ResourceIdentifier, feature: ResourceIdentifier, placements: ResourceLocation | Sequence[str] | str | Tuple[ResourceIdentifier])
+placed_feature(self, name_parts: ResourceIdentifier, feature: ResourceIdentifier, *placements: ResourceLocation | Sequence[str] | str | Tuple[ResourceIdentifier])
 ```
 
 <h4 id="noise"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L458"><code>noise</code></a></h4>
 
 ```python
-noise(name_parts: ResourceIdentifier, first_octave: float, amplitudes: float)
+noise(self, name_parts: ResourceIdentifier, first_octave: float, *amplitudes: float)
 ```
 
 <h4 id="noise_settings"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L465"><code>noise_settings</code></a></h4>
 
 ```python
-noise_settings(name_parts: ResourceIdentifier, ore_veins_enabled: bool, noodle_caves_enabled: bool, legacy_random_source: bool, disable_mob_generation: bool, aquifers_enabled: bool, noise_caves_enabled: bool, default_block: Json, default_fluid: Json, sea_level: int, noise: Json, surface_rule: Json, structures: Json)
+noise_settings(self, name_parts: ResourceIdentifier, ore_veins_enabled: bool, noodle_caves_enabled: bool, legacy_random_source: bool, disable_mob_generation: bool, aquifers_enabled: bool, noise_caves_enabled: bool, default_block: Json, default_fluid: Json, sea_level: int, noise: Json, surface_rule: Json, structures: Json)
 ```
 
 <h4 id="processor_list"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L482"><code>processor_list</code></a></h4>
 
 ```python
-processor_list(name_parts: ResourceIdentifier, processors: Json)
+processor_list(self, name_parts: ResourceIdentifier, *processors: Json)
 ```
 
 <h4 id="template_pool"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L488"><code>template_pool</code></a></h4>
 
 ```python
-template_pool(name_parts: ResourceIdentifier, data: Json)
+template_pool(self, name_parts: ResourceIdentifier, data: Json)
 ```
 
 <h4 id="write"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/resource_manager.py#L492"><code>write</code></a></h4>
@@ -361,7 +361,7 @@ template_pool(name_parts: ResourceIdentifier, data: Json)
 Writes data to a file, inserting an autogenerated comment and deletes None entries from the data
 
 ```python
-write(path_parts: Sequence[str], data: Json)
+write(self, path_parts: Sequence[str], data: Json)
 ```
 
 - `path_parts`: Sequence[str]: The path elements of the file
