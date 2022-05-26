@@ -5,7 +5,7 @@
 Recursively removes all files generated using by mcresources, as identified by the inserted comment.
 Removes empty directories
 
-```
+```python
 clean_generated_resources(path: str)
 ```
 
@@ -13,7 +13,7 @@ clean_generated_resources(path: str)
 
 <h4 id="del_none"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L46"><code>del_none</code></a></h4>
 
-```
+```python
 del_none(data_in: Json) -> Json
 ```
 
@@ -22,7 +22,7 @@ del_none(data_in: Json) -> Json
 Writes json to a file.
 :return: 0 if the file was new, 1 if the file was modified, 2 if the file was not modified, 3 if an error occurred
 
-```
+```python
 write(path_parts: Sequence[str], data: Json, indent: int, on_error: Callable[[str, Exception], Any]) -> Any
 ```
 
@@ -41,91 +41,91 @@ Then either a single element, or an optional domain followed by data element.
 If a domain is present in the data, the first optional domain is ignored.
 If no domain is present, the `minecraft` domain is inferred.
 
-```
+```python
 resource_location(elements: ResourceIdentifier) -> ResourceLocation
 ```
 
 <h4 id="str_path"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L112"><code>str_path</code></a></h4>
 
-```
+```python
 str_path(data_in: Sequence[str]) -> List[str]
 ```
 
 <h4 id="str_list"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L122"><code>str_list</code></a></h4>
 
-```
+```python
 str_list(data_in: Sequence[str]) -> List[str]
 ```
 
 <h4 id="domain_path_parts"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L132"><code>domain_path_parts</code></a></h4>
 
-```
+```python
 domain_path_parts(name_parts: Sequence[str], default_domain: str) -> Tuple[str]
 ```
 
 <h4 id="flatten_list"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L141"><code>flatten_list</code></a></h4>
 
-```
+```python
 flatten_list(container: Sequence[Any]) -> Sequence[Any]
 ```
 
 <h4 id="dict_get"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L153"><code>dict_get</code></a></h4>
 
-```
+```python
 dict_get(data_in: Dict[Any, Any], key: Any, default: Any, map_function: Callable[[Any], Any] | None) -> Any | Any | Any
 ```
 
 <h4 id="is_sequence"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L166"><code>is_sequence</code></a></h4>
 
-```
+```python
 is_sequence(data_in: Any) -> bool
 ```
 
 <h4 id="unordered_pair"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L170"><code>unordered_pair</code></a></h4>
 
-```
+```python
 unordered_pair(data_in: Sequence[Any], first_type: type, second_type: type) -> Tuple[Any]
 ```
 
 <h4 id="maybe_unordered_pair"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L175"><code>maybe_unordered_pair</code></a></h4>
 
-```
+```python
 maybe_unordered_pair(data_in: Any, first_type: type, second_type: type) -> Tuple[Any] | None
 ```
 
 <h4 id="recipe_condition"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L187"><code>recipe_condition</code></a></h4>
 
-```
+```python
 recipe_condition(data_in: Json, strict: bool) -> List[JsonObject] | None
 ```
 
 <h4 id="ingredient"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L200"><code>ingredient</code></a></h4>
 
-```
+```python
 ingredient(data_in: Json) -> Json
 ```
 
 <h4 id="item_predicate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L208"><code>item_predicate</code></a></h4>
 
-```
+```python
 item_predicate(data_in: Json) -> Json
 ```
 
 <h4 id="item_stack"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L223"><code>item_stack</code></a></h4>
 
-```
+```python
 item_stack(data_in: Json) -> JsonObject
 ```
 
 <h4 id="item_stack_list"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L239"><code>item_stack_list</code></a></h4>
 
-```
+```python
 item_stack_list(data_in: Json) -> List[JsonObject]
 ```
 
 <h4 id="item_stack_dict"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L248"><code>item_stack_dict</code></a></h4>
 
-```
+```python
 item_stack_dict(data_in: Json, default_char: str) -> Dict[str, JsonObject]
 ```
 
@@ -139,55 +139,55 @@ Also allows the following count specifiers
 '3-5 item' (only if allow_ranges = True)
 Returns (item name, is tag, minimum count, maximum count)
 
-```
+```python
 parse_item_stack(data_in: str, allow_ranges: bool) -> Tuple[str]
 ```
 
 <h4 id="item_model_textures"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L292"><code>item_model_textures</code></a></h4>
 
-```
+```python
 item_model_textures(data_in: Json) -> JsonObject
 ```
 
 <h4 id="blockstate_multipart_parts"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L300"><code>blockstate_multipart_parts</code></a></h4>
 
-```
+```python
 blockstate_multipart_parts(data_in: Sequence[Json]) -> List[JsonObject]
 ```
 
 <h4 id="lang_parts"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L312"><code>lang_parts</code></a></h4>
 
-```
+```python
 lang_parts(data_in: Sequence[Json], entries: Dict[str, str]) -> Dict[str, str]
 ```
 
 <h4 id="loot_pool"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L335"><code>loot_pool</code></a></h4>
 
-```
+```python
 loot_pool(data_in: Json, loot_type: str) -> JsonObject
 ```
 
 <h4 id="loot_entries"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L380"><code>loot_entries</code></a></h4>
 
-```
+```python
 loot_entries(data_in: Json) -> List[JsonObject] | None
 ```
 
 <h4 id="loot_functions"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L432"><code>loot_functions</code></a></h4>
 
-```
+```python
 loot_functions(data_in: Json) -> List[JsonObject] | None
 ```
 
 <h4 id="loot_conditions"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L450"><code>loot_conditions</code></a></h4>
 
-```
+```python
 loot_conditions(data_in: Json) -> List[JsonObject] | None
 ```
 
 <h4 id="loot_default_conditions"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L468"><code>loot_default_conditions</code></a></h4>
 
-```
+```python
 loot_default_conditions(loot_type: str) -> List[JsonObject] | None
 ```
 
@@ -197,7 +197,7 @@ Creates a configured object from multiple possibilities. Accepts:
 - A tuple consisting of exactly two elements, the type name and the config
 - Otherwise, data is assumed to be a ResourceIdentifier indicating a type name
 
-```
+```python
 expand_configured(data: Json) -> JsonObject
 ```
 
@@ -208,7 +208,7 @@ Creates a configured placement from multiple possibilities. Accepts:
 
 - A string type name
 
-```
+```python
 configured_placement(data: Json) -> JsonObject
 ```
 
@@ -216,19 +216,19 @@ configured_placement(data: Json) -> JsonObject
 
 Creates a configured object with a type and config
 
-```
+```python
 configure(type_name: ResourceIdentifier, config: JsonObject | None) -> JsonObject
 ```
 
 <h4 id="vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L522"><code>vertical_anchor</code></a></h4>
 
-```
+```python
 vertical_anchor(y: int, anchor: Any) -> Tuple[Any] | Dict[str, int] | int
 ```
 
 <h4 id="as_vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L526"><code>as_vertical_anchor</code></a></h4>
 
-```
+```python
 as_vertical_anchor(va: Tuple[Any] | Dict[str, int] | int) -> Tuple[Any] | Dict[str, int] | int
 ```
 
@@ -236,6 +236,6 @@ as_vertical_anchor(va: Tuple[Any] | Dict[str, int] | int) -> Tuple[Any] | Dict[s
 
 Converts a block state registry name, with optional properties to the format used by all block state codecs
 
-```
+```python
 block_state(data: Json)
 ```

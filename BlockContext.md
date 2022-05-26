@@ -2,7 +2,7 @@ Contextual information about a block, used to simplify similar json calls
 
 #### Constructor
 
-```
+```python
 BlockContext(res: ResourceLocation)
 ```
 
@@ -10,7 +10,7 @@ BlockContext(res: ResourceLocation)
 
 Shortcut for [`ResourceManager#blockstate`](./ResourceManager#user-content-blockstate)
 
-```
+```python
 with_blockstate(model: str, variants: JsonObject, use_default_model: bool) -> BlockContext
 ```
 
@@ -22,7 +22,7 @@ with_blockstate(model: str, variants: JsonObject, use_default_model: bool) -> Bl
 
 Shortcut for [`ResourceManager#blockstate_multipart`](./ResourceManager#user-content-blockstate_multipart)
 
-```
+```python
 with_blockstate_multipart(parts: Json) -> BlockContext
 ```
 
@@ -32,7 +32,7 @@ with_blockstate_multipart(parts: Json) -> BlockContext
 
 Shortcut for [`ResourceManager#block_model`](./ResourceManager#user-content-block_model)
 
-```
+```python
 with_block_model(textures: Dict[str, str] | str, parent: str | None, elements: Json) -> BlockContext
 ```
 
@@ -44,7 +44,7 @@ with_block_model(textures: Dict[str, str] | str, parent: str | None, elements: J
 
 Shortcut for [`ResourceManager#block_loot`](./ResourceManager#user-content-block_loot)
 
-```
+```python
 with_block_loot(loot_pools: Json) -> BlockContext
 ```
 
@@ -54,7 +54,7 @@ with_block_loot(loot_pools: Json) -> BlockContext
 
 Shortcut for a block item model, which generates a model with a single parent reference to the block model of the same name.
 
-```
+```python
 with_item_model() -> BlockContext
 ```
 
@@ -62,7 +62,7 @@ with_item_model() -> BlockContext
 
 Shortcut for [`ResourceManager#block_tag`](./ResourceManager#user-content-block_tag)
 
-```
+```python
 with_tag(tag_name_parts: Sequence[str], replace: bool) -> BlockContext
 ```
 
@@ -73,7 +73,7 @@ with_tag(tag_name_parts: Sequence[str], replace: bool) -> BlockContext
 
 Shortcut for [`ResourceManager#lang`](./ResourceManager#user-content-lang) using the block name
 
-```
+```python
 with_lang(block_name: str, language: str | None) -> BlockContext
 ```
 
@@ -81,7 +81,7 @@ with_lang(block_name: str, language: str | None) -> BlockContext
 
 Generates all blockstates and models required for a standard slab block
 
-```
+```python
 make_slab(slab_suffix: str, bottom_texture: str | None, side_texture: str | None, top_texture: str | None) -> BlockContext
 ```
 
@@ -89,7 +89,7 @@ make_slab(slab_suffix: str, bottom_texture: str | None, side_texture: str | None
 
 Generates all blockstates and models required for a standard stair block
 
-```
+```python
 make_stairs(stair_suffix: str, bottom_texture: str | None, side_texture: str | None, top_texture: str | None) -> BlockContext
 ```
 
@@ -97,7 +97,7 @@ make_stairs(stair_suffix: str, bottom_texture: str | None, side_texture: str | N
 
 Generates all blockstates and models required for a standard (wooden) fence
 
-```
+```python
 make_fence(fence_suffix: str, texture: str | None) -> BlockContext
 ```
 
@@ -105,7 +105,7 @@ make_fence(fence_suffix: str, texture: str | None) -> BlockContext
 
 Generates all blockstates and models required for a standard (wooden) fence gate
 
-```
+```python
 make_fence_gate(gate_suffix: str, texture: str | None) -> BlockContext
 ```
 
@@ -113,7 +113,7 @@ make_fence_gate(gate_suffix: str, texture: str | None) -> BlockContext
 
 Generates all blockstates and models required for a standard (stone) wall
 
-```
+```python
 make_wall(wall_suffix: str, texture: str | None) -> BlockContext
 ```
 
@@ -121,7 +121,7 @@ make_wall(wall_suffix: str, texture: str | None) -> BlockContext
 
 Generates all blockstates and models required for a standard door
 
-```
+```python
 make_door(door_suffix: str, top_texture: str | None, bottom_texture: str | None) -> BlockContext
 ```
 
@@ -129,7 +129,7 @@ make_door(door_suffix: str, top_texture: str | None, bottom_texture: str | None)
 
 Generates all blockstates and models required for a standard trapdoor
 
-```
+```python
 make_trapdoor(trapdoor_suffix: str, texture: str | None) -> BlockContext
 ```
 
@@ -137,7 +137,7 @@ make_trapdoor(trapdoor_suffix: str, texture: str | None) -> BlockContext
 
 Generates all blockstates and models required for a standard button
 
-```
+```python
 make_button(button_suffix: str, texture: str | None) -> BlockContext
 ```
 
@@ -145,6 +145,6 @@ make_button(button_suffix: str, texture: str | None) -> BlockContext
 
 Generates all blockstates and models required for a standard pressure plate
 
-```
+```python
 make_pressure_plate(pressure_plate_suffix: str, texture: str | None) -> BlockContext
 ```

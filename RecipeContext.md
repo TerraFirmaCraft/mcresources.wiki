@@ -2,7 +2,7 @@ Contextual information about a recipe, used to simplify similar json calls
 
 #### Constructor
 
-```
+```python
 RecipeContext(res: ResourceLocation)
 ```
 
@@ -10,9 +10,9 @@ RecipeContext(res: ResourceLocation)
 
 Shortcut to [`ResourceManager#advancement`](./ResourceManager#user-content-advancement), with a standard recipe advancement
 
-```
+```python
 with_advancement(unlock_item: Json, parent: str) -> RecipeContext
 ```
 
-- `unlock_item`: Json: The item required to unlock the recipe. Uses the `'`minecraft:inventory_changed`'` trigger
+- `unlock_item`: Json: The item required to unlock the recipe. Uses the `minecraft:inventory_changed` trigger
 - `parent`: str: the parent advancement

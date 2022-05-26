@@ -2,7 +2,7 @@ Contextual information about an item, used to simplify similar json calls
 
 #### Constructor
 
-```
+```python
 ItemContext(res: ResourceLocation)
 ```
 
@@ -10,7 +10,7 @@ ItemContext(res: ResourceLocation)
 
 Shortcut for [`ResourceManager#item_model`](./ResourceManager#user-content-item_model)
 
-```
+```python
 with_item_model(textures: Json, parent: str, no_textures: bool) -> ItemContext
 ```
 
@@ -22,7 +22,7 @@ with_item_model(textures: Json, parent: str, no_textures: bool) -> ItemContext
 
 Shortcut for [`ResourceManager#item_tag`](./ResourceManager#user-content-item_tag)
 
-```
+```python
 with_tag(tag_name_parts: Sequence[str], replace: bool) -> ItemContext
 ```
 
@@ -33,6 +33,6 @@ with_tag(tag_name_parts: Sequence[str], replace: bool) -> ItemContext
 
 Shortcut for [`ResourceManager#lang`](./ResourceManager#user-content-lang) with the item name
 
-```
+```python
 with_lang(item_name: str, language: str | None) -> ItemContext
 ```
