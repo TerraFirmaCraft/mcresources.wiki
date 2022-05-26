@@ -1,5 +1,3 @@
-# Module mcresources.loot_tables
-
 Common functions for creating loot table related objects, such as loot conditions, functions, or loot pools.
 
 Usage:
