@@ -156,43 +156,49 @@ item_model_textures(data_in: Json) -> JsonObject
 blockstate_multipart_parts(data_in: Sequence[Json]) -> List[JsonObject]
 ```
 
-<h4 id="lang_parts"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L312"><code>lang_parts</code></a></h4>
+<h4 id="tag_entry"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L312"><code>tag_entry</code></a></h4>
+
+```python
+tag_entry(data_in: ResourceLocation | Sequence[str] | str | JsonObject, domain: str) -> str | JsonObject
+```
+
+<h4 id="lang_parts"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L325"><code>lang_parts</code></a></h4>
 
 ```python
 lang_parts(data_in: Sequence[Json], entries: Dict[str, str] = None) -> Dict[str, str]
 ```
 
-<h4 id="loot_pool"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L335"><code>loot_pool</code></a></h4>
+<h4 id="loot_pool"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L348"><code>loot_pool</code></a></h4>
 
 ```python
 loot_pool(data_in: Json, loot_type: str) -> JsonObject
 ```
 
-<h4 id="loot_entries"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L380"><code>loot_entries</code></a></h4>
+<h4 id="loot_entries"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L393"><code>loot_entries</code></a></h4>
 
 ```python
 loot_entries(data_in: Json) -> List[JsonObject] | None
 ```
 
-<h4 id="loot_functions"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L432"><code>loot_functions</code></a></h4>
+<h4 id="loot_functions"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L445"><code>loot_functions</code></a></h4>
 
 ```python
 loot_functions(data_in: Json) -> List[JsonObject] | None
 ```
 
-<h4 id="loot_conditions"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L450"><code>loot_conditions</code></a></h4>
+<h4 id="loot_conditions"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L463"><code>loot_conditions</code></a></h4>
 
 ```python
 loot_conditions(data_in: Json) -> List[JsonObject] | None
 ```
 
-<h4 id="loot_default_conditions"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L468"><code>loot_default_conditions</code></a></h4>
+<h4 id="loot_default_conditions"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L481"><code>loot_default_conditions</code></a></h4>
 
 ```python
 loot_default_conditions(loot_type: str) -> List[JsonObject] | None
 ```
 
-<h4 id="expand_configured"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L478"><code>expand_configured</code></a></h4>
+<h4 id="expand_configured"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L491"><code>expand_configured</code></a></h4>
 
 Creates a configured object from multiple possibilities. Accepts:
 - A tuple consisting of exactly two elements, the type name and the config
@@ -202,7 +208,7 @@ Creates a configured object from multiple possibilities. Accepts:
 expand_configured(data: Json) -> JsonObject
 ```
 
-<h4 id="configured_placement"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L491"><code>configured_placement</code></a></h4>
+<h4 id="configured_placement"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L504"><code>configured_placement</code></a></h4>
 
 Creates a configured placement from multiple possibilities. Accepts:
 - A tuple consisting of exactly two elements, the type name and optional additional parameters
@@ -213,7 +219,7 @@ Creates a configured placement from multiple possibilities. Accepts:
 configured_placement(data: Json) -> JsonObject
 ```
 
-<h4 id="configure"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L509"><code>configure</code></a></h4>
+<h4 id="configure"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L522"><code>configure</code></a></h4>
 
 Creates a configured object with a type and config
 
@@ -221,19 +227,19 @@ Creates a configured object with a type and config
 configure(type_name: ResourceIdentifier, config: JsonObject | None = None) -> JsonObject
 ```
 
-<h4 id="vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L522"><code>vertical_anchor</code></a></h4>
+<h4 id="vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L535"><code>vertical_anchor</code></a></h4>
 
 ```python
 vertical_anchor(y: int, anchor: Any = 'absolute') -> Tuple[Any, int] | Dict[str, int] | int
 ```
 
-<h4 id="as_vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L526"><code>as_vertical_anchor</code></a></h4>
+<h4 id="as_vertical_anchor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L539"><code>as_vertical_anchor</code></a></h4>
 
 ```python
 as_vertical_anchor(va: Tuple[Any, int] | Dict[str, int] | int) -> Tuple[Any, int] | Dict[str, int] | int
 ```
 
-<h4 id="block_state"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L540"><code>block_state</code></a></h4>
+<h4 id="block_state"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/utils.py#L553"><code>block_state</code></a></h4>
 
 Converts a block state registry name, with optional properties to the format used by all block state codecs
 
