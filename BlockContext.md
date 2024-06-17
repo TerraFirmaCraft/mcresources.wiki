@@ -71,7 +71,18 @@ with_tag(self, tag_name_parts: Sequence[str] = None, replace: bool = None) -> Bl
 - `tag_name_parts: Sequence[str]` The resource location for the tag
 - `replace: bool` If the tag should replace previous values
 
-<h4 id="with_lang"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L76"><code>with_lang</code></a></h4>
+<h4 id="with_item_tag"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L76"><code>with_item_tag</code></a></h4>
+
+Shortcut for [`ResourceManager#item_tag`](./ResourceManager#user-content-item_tag). Creates an item tag, assuming this block has an identically named item.
+
+```python
+with_item_tag(self, tag_name_parts: ResourceIdentifier = None, replace: bool = None) -> BlockContext
+```
+
+- `tag_name_parts: ResourceIdentifier` The resource location for the tag.
+- `replace: bool` If the tag should replace previous values
+
+<h4 id="with_lang"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L88"><code>with_lang</code></a></h4>
 
 Shortcut for [`ResourceManager#lang`](./ResourceManager#user-content-lang) using the block name
 
@@ -79,7 +90,7 @@ Shortcut for [`ResourceManager#lang`](./ResourceManager#user-content-lang) using
 with_lang(self, block_name: str, language: str | None = None) -> BlockContext
 ```
 
-<h4 id="make_slab"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L83"><code>make_slab</code></a></h4>
+<h4 id="make_slab"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L95"><code>make_slab</code></a></h4>
 
 Generates all blockstates and models required for a standard slab block
 
@@ -87,7 +98,7 @@ Generates all blockstates and models required for a standard slab block
 make_slab(self, slab_suffix: str = '_slab', bottom_texture: str | None = None, side_texture: str | None = None, top_texture: str | None = None) -> BlockContext
 ```
 
-<h4 id="make_stairs"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L105"><code>make_stairs</code></a></h4>
+<h4 id="make_stairs"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L117"><code>make_stairs</code></a></h4>
 
 Generates all blockstates and models required for a standard stair block
 
@@ -95,7 +106,7 @@ Generates all blockstates and models required for a standard stair block
 make_stairs(self, stair_suffix: str = '_stairs', bottom_texture: str | None = None, side_texture: str | None = None, top_texture: str | None = None) -> BlockContext
 ```
 
-<h4 id="make_fence"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L129"><code>make_fence</code></a></h4>
+<h4 id="make_fence"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L141"><code>make_fence</code></a></h4>
 
 Generates all blockstates and models required for a standard (wooden) fence
 
@@ -103,7 +114,7 @@ Generates all blockstates and models required for a standard (wooden) fence
 make_fence(self, fence_suffix: str = '_fence', texture: str | None = None) -> BlockContext
 ```
 
-<h4 id="make_fence_gate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L149"><code>make_fence_gate</code></a></h4>
+<h4 id="make_fence_gate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L161"><code>make_fence_gate</code></a></h4>
 
 Generates all blockstates and models required for a standard (wooden) fence gate
 
@@ -111,7 +122,7 @@ Generates all blockstates and models required for a standard (wooden) fence gate
 make_fence_gate(self, gate_suffix: str = '_fence_gate', texture: str | None = None) -> BlockContext
 ```
 
-<h4 id="make_wall"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L171"><code>make_wall</code></a></h4>
+<h4 id="make_wall"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L183"><code>make_wall</code></a></h4>
 
 Generates all blockstates and models required for a standard (stone) wall
 
@@ -119,7 +130,7 @@ Generates all blockstates and models required for a standard (stone) wall
 make_wall(self, wall_suffix: str = '_wall', texture: str | None = None) -> BlockContext
 ```
 
-<h4 id="make_door"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L193"><code>make_door</code></a></h4>
+<h4 id="make_door"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L205"><code>make_door</code></a></h4>
 
 Generates all blockstates and models required for a standard door
 
@@ -127,7 +138,7 @@ Generates all blockstates and models required for a standard door
 make_door(self, door_suffix: str = '_door', top_texture: str | None = None, bottom_texture: str | None = None) -> BlockContext
 ```
 
-<h4 id="make_trapdoor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L217"><code>make_trapdoor</code></a></h4>
+<h4 id="make_trapdoor"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L229"><code>make_trapdoor</code></a></h4>
 
 Generates all blockstates and models required for a standard trapdoor
 
@@ -135,7 +146,7 @@ Generates all blockstates and models required for a standard trapdoor
 make_trapdoor(self, trapdoor_suffix: str = '_trapdoor', texture: str | None = None) -> BlockContext
 ```
 
-<h4 id="make_button"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L237"><code>make_button</code></a></h4>
+<h4 id="make_button"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L249"><code>make_button</code></a></h4>
 
 Generates all blockstates and models required for a standard button
 
@@ -143,7 +154,7 @@ Generates all blockstates and models required for a standard button
 make_button(self, button_suffix: str = '_button', texture: str | None = None) -> BlockContext
 ```
 
-<h4 id="make_pressure_plate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L256"><code>make_pressure_plate</code></a></h4>
+<h4 id="make_pressure_plate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_context.py#L268"><code>make_pressure_plate</code></a></h4>
 
 Generates all blockstates and models required for a standard pressure plate
 
