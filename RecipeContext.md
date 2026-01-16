@@ -1,6 +1,6 @@
 Contextual information about a recipe, used to simplify similar json calls
 
-<h2 id="__init__"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/recipe_context.py#L10">Constructor</a></h2>
+<h2 id="__init__"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/recipe_context.py#L10">Constructor</a></h2>
 
 ```python
 RecipeContext(self, rm: Any, res: ResourceLocation)
@@ -8,7 +8,7 @@ RecipeContext(self, rm: Any, res: ResourceLocation)
 
 ## Methods
 
-<h4 id="with_advancement"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/recipe_context.py#L14"><code>with_advancement</code></a></h4>
+<h4 id="with_advancement"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/recipe_context.py#L14"><code>with_advancement</code></a></h4>
 
 Shortcut to [`ResourceManager#advancement`](./ResourceManager#user-content-advancement), with a standard recipe advancement
 

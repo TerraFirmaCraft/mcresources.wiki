@@ -7,55 +7,55 @@ from mcresources import block_states
 
 ## Methods
 
-<h4 id="slab_variants"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L13"><code>slab_variants</code></a></h4>
+<h4 id="slab_variants"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/block_states.py#L13"><code>slab_variants</code></a></h4>
 
 ```python
 slab_variants(block: str, block_slab: str, block_slab_top: str) -> JsonObject
 ```
 
-<h4 id="stairs_variants"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L21"><code>stairs_variants</code></a></h4>
+<h4 id="stairs_variants"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/block_states.py#L21"><code>stairs_variants</code></a></h4>
 
 ```python
 stairs_variants(stairs: str, stairs_inner: str, stairs_outer: str) -> JsonObject
 ```
 
-<h4 id="fence_multipart"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L66"><code>fence_multipart</code></a></h4>
+<h4 id="fence_multipart"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/block_states.py#L66"><code>fence_multipart</code></a></h4>
 
 ```python
 fence_multipart(fence_post: str, fence_side: str) -> Json
 ```
 
-<h4 id="fence_gate_variants"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L76"><code>fence_gate_variants</code></a></h4>
+<h4 id="fence_gate_variants"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/block_states.py#L76"><code>fence_gate_variants</code></a></h4>
 
 ```python
 fence_gate_variants(fence_gate: str, fence_gate_open: str, fence_gate_wall: str, fence_gate_wall_open: str) -> JsonObject
 ```
 
-<h4 id="wall_multipart"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L97"><code>wall_multipart</code></a></h4>
+<h4 id="wall_multipart"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/block_states.py#L97"><code>wall_multipart</code></a></h4>
 
 ```python
 wall_multipart(wall_post: str, wall_side: str, wall_side_tall: str) -> Json
 ```
 
-<h4 id="door_blockstate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L111"><code>door_blockstate</code></a></h4>
+<h4 id="door_blockstate"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/block_states.py#L111"><code>door_blockstate</code></a></h4>
 
 ```python
-door_blockstate(door_bottom: str, door_bottom_hinge: str, door_top: str, door_top_hinge: str) -> JsonObject
+door_blockstate(base: str) -> JsonObject
 ```
 
-<h4 id="trapdoor_blockstate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L148"><code>trapdoor_blockstate</code></a></h4>
+<h4 id="trapdoor_blockstate"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/block_states.py#L156"><code>trapdoor_blockstate</code></a></h4>
 
 ```python
 trapdoor_blockstate(trapdoor_bottom: str, trapdoor_top: str, trapdoor_open: str) -> JsonObject
 ```
 
-<h4 id="button_blockstate"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L169"><code>button_blockstate</code></a></h4>
+<h4 id="button_blockstate"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/block_states.py#L219"><code>button_blockstate</code></a></h4>
 
 ```python
 button_blockstate(button: str, pressed: str) -> JsonObject
 ```
 
-<h4 id="pressure_plate_variants"><a href="https://github.com/alcatrazEscapee/mcresources/blob/main/mcresources/block_states.py#L198"><code>pressure_plate_variants</code></a></h4>
+<h4 id="pressure_plate_variants"><a href="https://github.com/TerraFirmaCraft/mcresources/blob/main/mcresources/block_states.py#L248"><code>pressure_plate_variants</code></a></h4>
 
 ```python
 pressure_plate_variants(pressure_plate: str, pressure_plate_down: str) -> JsonObject
